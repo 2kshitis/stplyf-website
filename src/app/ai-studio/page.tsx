@@ -75,7 +75,7 @@ export default function AiStudioPage() {
         {error && <p className={styles.error} role="alert">{error}</p>}
         <p className={styles.muted}>{remaining!==null?"Monthly remaining requests: "+remaining+". ":""}{status?.notice ?? "Checking AI availability…"}</p>
       </section>
-      <p className={styles.disclaimer}><ShieldCheck size={16}/> Do not send confidential business information. This beta does not store conversations. Failed AI requests may count against your monthly allowance.</p>
+      <p className={styles.disclaimer}><ShieldCheck size={16}/> Do not send confidential business information. This beta does not store conversations. Failed AI requests are refunded when possible; an interrupted refund may still count.</p>
     </div>
   </main>;
 }

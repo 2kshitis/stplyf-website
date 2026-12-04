@@ -100,9 +100,9 @@ returns jsonb
 language sql
 security invoker
 set search_path = ''
-as $
+as $$
   select private.start_professional_trial_internal();
-$;
+$$;
 
 revoke all on function public.start_professional_trial() from public, anon;
 grant execute on function public.start_professional_trial() to authenticated;

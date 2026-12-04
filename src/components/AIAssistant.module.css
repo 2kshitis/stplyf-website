@@ -1,0 +1,431 @@
+
+.section {
+  position: relative;
+  padding: 120px 6%;
+  background: transparent;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  scroll-margin-top: 85px;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.eyebrow {
+  color: #b5f542;
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  margin-bottom: 25px;
+}
+
+.heading h2 {
+  color: #f3f4f1;
+  font-size: clamp(42px, 7vw, 100px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.065em;
+}
+
+.heading h2 span {
+  display: block;
+  color: #b5f542;
+}
+
+.subtitle {
+  color: #969c96;
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 25px auto 0;
+  max-width: 600px;
+}
+
+/* Main glass chat interface */
+
+.chat {
+  max-width: 850px;
+  margin: auto;
+  overflow: hidden;
+  border: 1px solid rgba(181, 245, 66, 0.2);
+  border-radius: 24px;
+  background: rgba(12, 16, 12, 0.85);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 0 70px rgba(181, 245, 66, 0.04);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 24px;
+  border-bottom: 1px solid #293324;
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: #080909;
+  background: #b5f542;
+  box-shadow: 0 0 20px rgba(181, 245, 66, 0.2);
+}
+
+.identity {
+  flex: 1;
+  min-width: 0;
+}
+
+.identity h3 {
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.identity p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #b5f542;
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  background: #b5f542;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #b5f542;
+}
+
+.badge {
+  color: #b5f542;
+  border: 1px solid #344322;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.reset {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  color: #969c96;
+  background: transparent;
+  border: 1px solid #293324;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.reset:hover {
+  color: #b5f542;
+  border-color: #b5f542;
+}
+
+/* Conversation */
+
+.messages {
+  height: 400px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px;
+  scrollbar-width: thin;
+  scrollbar-color: #465b2d transparent;
+}
+
+.message {
+  max-width: 85%;
+  padding: 18px 20px;
+  font-size: 14px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  animation: messageEnter 0.4s ease both;
+}
+
+.assistantMessage {
+  align-self: flex-start;
+  color: #e0e8db;
+  background: rgba(27, 36, 23, 0.85);
+  border: 1px solid #344322;
+  border-radius: 4px 18px 18px 18px;
+}
+
+.userMessage {
+  align-self: flex-end;
+  color: #080909;
+  background: #b5f542;
+  border-radius: 18px 4px 18px 18px;
+  font-weight: 500;
+}
+
+.messageLabel {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #b5f542;
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  margin-bottom: 12px;
+}
+
+/* Typing indicator */
+
+.typing {
+  display: flex;
+  align-self: flex-start;
+  gap: 6px;
+  padding: 16px;
+  background: #1b2417;
+  border: 1px solid #344322;
+  border-radius: 12px;
+}
+
+.typing span {
+  width: 7px;
+  height: 7px;
+  background: #b5f542;
+  border-radius: 50%;
+  animation: typingPulse 1s infinite;
+}
+
+.typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* Suggested prompts */
+
+.prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 15px 24px 20px;
+}
+
+.prompts button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: rgba(181, 245, 66, 0.035);
+  border: 1px solid #344322;
+  border-radius: 8px;
+  color: #cde7b5;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.prompts button:hover:not(:disabled) {
+  border-color: #b5f542;
+  background: rgba(181, 245, 66, 0.1);
+  transform: translateY(-2px);
+}
+
+.prompts button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+/* Message input */
+
+.form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 24px 10px;
+  border-top: 1px solid #293324;
+}
+
+.form input {
+  flex: 1;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #344322;
+  border-radius: 10px;
+  outline: none;
+  background: #080909;
+  color: #f3f4f1;
+  font-size: 14px;
+}
+
+.form input::placeholder {
+  color: #697363;
+}
+
+.form input:focus {
+  border-color: #b5f542;
+  box-shadow: 0 0 15px rgba(181, 245, 66, 0.08);
+}
+
+.form button {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #b5f542;
+  color: #080909;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.form button:hover:not(:disabled) {
+  background: #d0ff87;
+}
+
+.form button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.chatFooter {
+  color: #969c96;
+  font-size: 10px;
+  text-align: center;
+  padding: 8px 16px 18px;
+}
+
+.disclaimer {
+  color: #969c96;
+  text-align: center;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  margin-top: 25px;
+}
+
+/* Keyboard accessibility */
+
+.chat button:focus-visible {
+  outline: 2px solid #b5f542;
+  outline-offset: 3px;
+}
+
+/* Animations */
+
+@keyframes messageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes typingPulse {
+  0%, 100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+/* Mobile optimization */
+
+@media (max-width: 768px) {
+  .section {
+    padding: 80px 4%;
+  }
+
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.15em;
+  }
+
+  .header {
+    padding: 16px;
+    gap: 10px;
+  }
+
+  .logo {
+    width: 38px;
+    height: 38px;
+  }
+
+  .identity h3 {
+    font-size: 13px;
+  }
+
+  .badge {
+    padding: 5px;
+    font-size: 8px;
+  }
+
+  .messages {
+    height: 350px;
+    padding: 16px;
+  }
+
+  .message {
+    max-width: 92%;
+    padding: 13px;
+    font-size: 12px;
+  }
+
+  .prompts {
+    padding: 12px;
+    gap: 6px;
+  }
+
+  .prompts button {
+    padding: 8px;
+    font-size: 10px;
+  }
+
+  .form {
+    padding: 14px 12px 8px;
+    gap: 8px;
+  }
+
+  .form input {
+    padding: 12px;
+    font-size: 16px;
+  }
+
+  .form button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .disclaimer {
+    font-size: 9px;
+    letter-spacing: 0.05em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .message,
+  .typing span {
+    animation: none;
+  }
+
+  .prompts button,
+  .form button {
+    transition: none;
+  }
+}

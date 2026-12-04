@@ -1,0 +1,466 @@
+
+.section {
+  position: relative;
+  padding: 120px 7%;
+  background: transparent;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  scroll-margin-top: 85px;
+}
+
+.container {
+  max-width: 1400px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  align-items: center;
+}
+
+.content {
+  min-width: 0;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #b5f542;
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  margin-bottom: 30px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #b5f542;
+  box-shadow: 0 0 15px #b5f542;
+}
+
+.content h2 {
+  color: #f3f4f1;
+  font-size: clamp(42px, 5.5vw, 85px);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.065em;
+}
+
+.content h2 span {
+  display: block;
+  color: #b5f542;
+}
+
+.description {
+  max-width: 520px;
+  color: #969c96;
+  font-size: 15px;
+  line-height: 1.9;
+  margin-top: 30px;
+}
+
+/* Service cards */
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 35px;
+}
+
+.service {
+  padding: 22px 15px;
+  border: 1px solid #344322;
+  border-radius: 14px;
+  background: rgba(17, 24, 14, 0.65);
+  backdrop-filter: blur(12px);
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+.service:hover {
+  transform: translateY(-5px);
+  border-color: #b5f542;
+}
+
+.service svg {
+  color: #b5f542;
+  margin-bottom: 15px;
+}
+
+.service h3 {
+  color: #f3f4f1;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.signature {
+  color: white;
+  font-size: clamp(55px, 8vw, 110px);
+  font-weight: 800;
+  letter-spacing: -0.08em;
+  margin-top: 50px;
+  line-height: 1;
+}
+
+.signature span {
+  color: #b5f542;
+  text-shadow: 0 0 40px rgba(181, 245, 66, 0.2);
+}
+
+.tagline {
+  color: #969c96;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  margin-top: 20px;
+}
+
+/* Glass contact form */
+
+.formCard {
+  min-width: 0;
+  padding: 35px;
+  border: 1px solid rgba(181, 245, 66, 0.2);
+  border-radius: 24px;
+  background: rgba(12, 16, 12, 0.85);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 0 70px rgba(181, 245, 66, 0.04);
+}
+
+.formLabel {
+  color: #b5f542;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  margin-bottom: 15px;
+}
+
+.formCard > h3 {
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -1px;
+}
+
+.formDescription {
+  color: #969c96;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 12px 0 25px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: #d9e0d6;
+  font-size: 12px;
+}
+
+.form input:not([type="checkbox"]),
+.form select,
+.form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px;
+  border: 1px solid #344322;
+  border-radius: 9px;
+  background: #080909;
+  color: #f3f4f1;
+  outline: none;
+  font: inherit;
+  font-size: 14px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form input:focus,
+.form select:focus,
+.form textarea:focus {
+  border-color: #b5f542;
+  box-shadow: 0 0 15px rgba(181, 245, 66, 0.08);
+}
+
+.form input::placeholder,
+.form textarea::placeholder {
+  color: #697363;
+}
+
+.form textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.form select {
+  color-scheme: dark;
+}
+
+.form .consent {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.6;
+  color: #969c96;
+  font-size: 11px;
+}
+
+.consent input {
+  accent-color: #b5f542;
+  margin-top: 3px;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.submit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 17px 22px;
+  border: none;
+  border-radius: 9px;
+  background: #b5f542;
+  color: #080909;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.submit:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 30px rgba(181, 245, 66, 0.25);
+}
+
+.privacy {
+  color: #969c96;
+  text-align: center;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+/* Successful preview */
+
+.success {
+  padding: 50px 15px;
+  text-align: center;
+}
+
+.success svg {
+  color: #b5f542;
+  margin: 0 auto 25px;
+}
+
+.success h3 {
+  color: #f3f4f1;
+  font-size: 25px;
+  margin-bottom: 15px;
+}
+
+.success p {
+  color: #969c96;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.success button {
+  margin-top: 25px;
+  padding: 13px 20px;
+  border: 1px solid #b5f542;
+  border-radius: 8px;
+  background: transparent;
+  color: #b5f542;
+  cursor: pointer;
+}
+
+.formCard button:focus-visible {
+  outline: 2px solid #b5f542;
+  outline-offset: 4px;
+}
+
+/* Responsive design */
+
+@media (max-width: 1000px) {
+  .container {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .content {
+    text-align: center;
+  }
+
+  .eyebrow {
+    justify-content: center;
+  }
+
+  .description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .services {
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .formCard {
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding: 80px 4%;
+  }
+
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+  }
+
+  .description {
+    font-size: 13px;
+  }
+
+  .services {
+    gap: 8px;
+  }
+
+  .service {
+    padding: 15px 8px;
+  }
+
+  .service h3 {
+    font-size: 11px;
+  }
+
+  .formCard {
+    padding: 22px 16px;
+    border-radius: 18px;
+  }
+
+  .formCard > h3 {
+    font-size: 25px;
+  }
+
+  .form input:not([type="checkbox"]),
+  .form select,
+  .form textarea {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service,
+  .submit,
+  .form input,
+  .form select,
+  .form textarea {
+    transition: none;
+  }
+}
+
+/* Mobile responsiveness fix */
+
+.section,
+.section * {
+  box-sizing: border-box;
+}
+
+.container,
+.content,
+.formCard,
+.form {
+  min-width: 0;
+}
+
+@media (max-width: 768px) {
+  .section {
+    width: 100%;
+    padding: 65px 16px;
+    overflow: hidden;
+  }
+
+  .container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    gap: 35px;
+  }
+
+  .content {
+    width: 100%;
+    text-align: center;
+  }
+
+  .content h2 {
+    font-size: clamp(30px, 9vw, 48px);
+    letter-spacing: -0.05em;
+    overflow-wrap: break-word;
+  }
+
+  .formCard {
+    width: 100%;
+    max-width: 100%;
+    padding: 22px 16px;
+  }
+
+  .form {
+    width: 100%;
+  }
+
+  .form input:not([type="checkbox"]),
+  .form select,
+  .form textarea {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    font-size: 16px;
+  }
+
+  .services {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .service {
+    min-width: 0;
+    padding: 15px 6px;
+    overflow-wrap: anywhere;
+  }
+
+  .signature {
+    font-size: clamp(45px, 15vw, 80px);
+  }
+
+  .tagline {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+
+  .submit {
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .services {
+    grid-template-columns: 1fr;
+  }
+
+  .formCard {
+    padding: 18px 12px;
+  }
+}

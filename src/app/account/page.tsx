@@ -122,6 +122,9 @@ export default function AccountPage() {
             {status.trialOpen && <button className={styles.primary} disabled={!canStart || busy} onClick={()=>void activateTrial()}><Sparkles size={18}/> Start 7-day Professional trial</button>}
             {account.subscription?.trialUsedAt && <p className={styles.note}>This account has already used its one-time trial.</p>}
             {!status.trialOpen && <p className={styles.note}>Professional trial registration is not open yet.</p>}
+            <p className={styles.note}>Your account tools</p>
+            <Link className={styles.secondary} href="/cloud-workflows">Open cloud workflows</Link>
+            <Link className={styles.secondary} href="/ai-studio">Open AI Studio</Link>
             <button className={styles.secondary} disabled={busy} onClick={()=>void logout()}><LogOut size={17}/> Sign out</button>
           </> : <>
             <div className={styles.mode}>

@@ -73,7 +73,7 @@ export async function authCall(path: string, body: unknown, accessToken?: string
   }
 }
 
-export async function subscriptionCall(path: string, method: "GET" | "POST", token: string): Promise<Response | null> {
+export async function subscriptionCall(path: string, method: "GET" | "POST", token: string, payload?: unknown): Promise<Response | null> {
   const cfg = config();
   if (!cfg || !path.startsWith("/") || path.includes("//")) return null;
   try {
@@ -85,7 +85,7 @@ export async function subscriptionCall(path: string, method: "GET" | "POST", tok
         Accept: "application/json",
         ...(method === "POST" ? { "Content-Type": "application/json" } : {}),
       },
-      ...(method === "POST" ? { body: "{}" } : {}),
+      ...(method === "POST" ? { body: JSON.stringify(payload ?? {}) } : {}),
       cache: "no-store",
       signal: AbortSignal.timeout(12000),
     });

@@ -125,6 +125,7 @@ const links = [
   { name: "Products", href: "#products" },
   { name: "Workspace", href: "/workspace" },
   { name: "Pricing", href: "/pricing" },
+  { name: "Account", href: "/account" },
   { name: "Solutions", href: "#solutions" },
   { name: "About", href: "#about" },
 ];

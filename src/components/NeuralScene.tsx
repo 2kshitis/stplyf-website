@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useMemo, useRef } from "react";
+import { Component, type ReactNode, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Float } from "@react-three/drei";
 import { useReducedMotion } from "framer-motion";
@@ -130,6 +130,12 @@ function NeuralSphere({ reduced }: { reduced: boolean }) {
   );
 }
 
+class GraphicsBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  render() { return this.state.failed ? <div className="sphere-fallback" /> : this.props.children; }
+}
+
 export default function NeuralScene() {
   const reduced = useReducedMotion() ?? false;
 
@@ -137,11 +143,12 @@ export default function NeuralScene() {
     <div className="neural-scene" aria-hidden="true">
       <div className="neural-glow" />
 
+      <GraphicsBoundary>
       <Canvas
         camera={{ position: [0, 0, 5.8], fov: 45 }}
-        dpr={[1, 1.5]}
+        dpr={[1, 1.25]}
         frameloop={reduced ? "demand" : "always"}
-        gl={{ alpha: true, antialias: true }}
+        gl={{ alpha: true, antialias: false }}
         fallback={<div className="sphere-fallback" />}
       >
         <Float
@@ -152,6 +159,7 @@ export default function NeuralScene() {
           <NeuralSphere reduced={reduced} />
         </Float>
       </Canvas>
+      </GraphicsBoundary>
     </div>
   );
 }

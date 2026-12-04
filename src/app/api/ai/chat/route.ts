@@ -17,7 +17,7 @@ export async function GET() {
     provider: available() ? "OpenAI" : null,
     quotaType: "monthly",
     notice: available()
-      ? "AI requests consume a monthly allowance; failed upstream attempts may still count."
+      ? "AI requests use monthly allowances; detected upstream failures are refunded when possible."
       : "Live AI is not configured or enabled.",
   });
 }

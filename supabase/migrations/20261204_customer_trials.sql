@@ -34,9 +34,13 @@ create policy customer_subscriptions_select_self
 on public.customer_subscriptions for select to authenticated
 using (user_id = (select auth.uid()));
 
--- SECURITY DEFINER is required only for this atomic one-time state transition.
--- Keep the function search_path empty, qualify all objects, and never grant it to anon.
-create or replace function public.start_professional_trial()
+-- Keep the privileged implementation in a NON-exposed schema.
+-- The exposed public RPC is only a SECURITY INVOKER wrapper.
+create schema if not exists private;
+revoke all on schema private from public, anon;
+grant usage on schema private to authenticated;
+
+create or replace function private.start_professional_trial_internal()
 returns jsonb
 language plpgsql
 security definer
@@ -86,10 +90,24 @@ begin
 end;
 $$;
 
+revoke all on function private.start_professional_trial_internal() from public, anon;
+grant execute on function private.start_professional_trial_internal() to authenticated;
+
+-- PostgREST only exposes the public schema, not private.
+-- Authenticated callers invoke this narrowly scoped wrapper.
+create or replace function public.start_professional_trial()
+returns jsonb
+language sql
+security invoker
+set search_path = ''
+as $
+  select private.start_professional_trial_internal();
+$;
+
 revoke all on function public.start_professional_trial() from public, anon;
 grant execute on function public.start_professional_trial() to authenticated;
 
 comment on function public.start_professional_trial()
-is 'Atomic one-time 7-day trial activation for authenticated, email-verified users only; no payment or renewal.';
+is 'Invokes the private one-time verified Professional trial function; no payment or renewal.';
 
 commit;

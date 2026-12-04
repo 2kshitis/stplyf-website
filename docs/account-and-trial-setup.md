@@ -70,3 +70,28 @@ Environment variables needed for live AI:
 | `STPLYF_AI_ENABLED` | Exactly `true` to enable the endpoint; leave unset/false until an approved API budget and security tests |
 
 Cloud tasks and AI require real verified customer sign-in and activated plans; both fail closed before that. Before launch, implement provider billing limits, misuse protections, monitoring, a fair retry/refund policy for failed AI calls, better token-cost metering, and load/security tests (including concurrent quota attempts and cross-account RLS). Using `/api/ai/chat` is not evidence of a deployed paid AI product unless the upstream provider is configured and verified with synthetic accounts.
+
+## Verified database QA and safe rollout
+
+The SQL migrations have been applied to Supabase project `ewyaqbvnnlruvrygscub` and reviewed using security advisors. We ran rollback-only tests with synthetic users to verify:
+
+- Seven-day trial activates once and cannot be restarted after the first use.
+- Early trial cancellation immediately revokes entitlement, preserves trial history, and prevents restarting.
+- Monthly quota consumption returns a single server-only reservation ID.
+- A detected provider failure can release the counted request once; replayed refunds do nothing.
+- A subscriber can read and write their private cloud workflow.
+- A different account cannot read another subscriber's tasks.
+- Free users cannot bypass plan limits via the direct database API because PostgreSQL RLS also verifies entitlement.
+
+The rollback-only tests reported **zero remaining synthetic users or test records**. Store no customer credentials in test code.
+
+### Unfinished release dependencies
+
+- **Email deliverability:** Supabase built-in SMTP is development-only and may be limited to project-team recipient addresses. Configure and verify a production SMTP or Auth Send Email hook, actual domain, email confirmations and sender reputation before enabling public signup. Leave `STPLYF_REGISTRATION_ENABLED=false` until then.
+- **Payments:** Razorpay or another approved payment provider must be onboarded by an eligible account holder and properly verified before recurring billing can be implemented. Do not collect money through manual UPI transfers or present subscriptions as live. A trial never automatically becomes paid.
+- **Live AI:** Requires server-only `OPENAI_API_KEY`, a selected provider model and explicit billing/spend approval. Leave `STPLYF_AI_ENABLED=false`. Request reservations are refunded on detected failure; unexpected process crashes may require manual reconciliation.
+- **Trial activation:** Keep `STPLYF_TRIAL_ENABLED=false` until a real end-to-end verified signup and expiry test succeeds.
+- **Cross-device QA:** Test actual Android/iOS browsers with separately signed-in accounts and verify that browser-local data is not represented as automatically synchronized.
+- **Operating controls:** Review privacy/terms, rate limits, plan feature accuracy, audit logs and support workflows before public enrollment.
+
+No live customer accounts, paid subscriptions or provider chat messages have been created by these development steps.

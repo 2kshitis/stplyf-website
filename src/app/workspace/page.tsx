@@ -64,14 +64,20 @@ export default function Workspace() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem("stplyf-flow-v1");
-      if (saved) {
-        const parsed: unknown = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.every(item => item && typeof item.id === "string" && typeof item.title === "string" && typeof item.done === "boolean")) setTasks(parsed.slice(0, 40));
-      }
-    } catch { /* Storage may be unavailable. */ }
-    setReady(true);
+    // Restore browser storage after hydration; avoid synchronous effect updates.
+    const frame = window.requestAnimationFrame(() => {
+      try {
+        const saved = localStorage.getItem("stplyf-flow-v1");
+        if (saved) {
+          const parsed: unknown = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.every(item => item && typeof item.id === "string" && typeof item.title === "string" && typeof item.done === "boolean")) {
+            setTasks(parsed.slice(0, 40));
+          }
+        }
+      } catch { /* Storage may be unavailable. */ }
+      setReady(true);
+    });
+    return () => window.cancelAnimationFrame(frame);
   }, []);
   useEffect(() => {
     if (ready) {

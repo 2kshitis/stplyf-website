@@ -69,30 +69,30 @@ const products = [
   {
     name: "StpLYF AI",
     description:
-      "Intelligent business assistants for customer enquiries and everyday operations.",
+      "A guided assistant that helps you explore business workflows; live AI is coming later.",
     icon: Headphones,
-    status: "In development",
+    status: "Guided browser beta",
   },
   {
     name: "StpLYF Flow",
     description:
       "Connect your business processes and automate repetitive tasks.",
     icon: Workflow,
-    status: "Planned",
+    status: "Browser beta",
   },
   {
     name: "StpLYF Data",
     description:
       "Transform business data into meaningful insights and actionable reports.",
     icon: BarChart3,
-    status: "Planned",
+    status: "Browser beta",
   },
   {
     name: "StpLYF Knowledge",
     description:
       "Find useful answers across your organization's documents and knowledge.",
     icon: FileSearch,
-    status: "Planned",
+    status: "Browser beta",
   },
 ];
 
@@ -123,6 +123,8 @@ const links = [
   { name: "Home", href: "#home" },
   { name: "Services", href: "#services" },
   { name: "Products", href: "#products" },
+  { name: "Workspace", href: "/workspace" },
+  { name: "Pricing", href: "/pricing" },
   { name: "Solutions", href: "#solutions" },
   { name: "About", href: "#about" },
 ];
@@ -292,8 +294,8 @@ export default function Home() {
             <span>of intelligent work.</span>
           </h2>
           <p>
-            A growing ecosystem of AI-powered business tools,
-            currently being designed and developed.
+            A growing ecosystem of browser-based tools and AI concepts,
+            with cloud-powered features still in development.
           </p>
         </motion.div>
 
@@ -319,6 +321,7 @@ export default function Home() {
         <h3 key="title">{product.name}</h3>
 
         <p key="description">{product.description}</p>
+        <a href="/workspace" className="workspace-link">Open browser workspace <ArrowUpRight size={16} /></a>
       </motion.article>
     );
   })}

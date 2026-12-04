@@ -1395,3 +1395,5 @@ body {
   .service-card, .product-card, .industry-card { backdrop-filter: none; }
 }
 .sphere-fallback { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(65%, 260px); margin: 0; pointer-events: none; }
+
+.workspace-link{display:inline-flex;align-items:center;gap:8px;color:#b5f542;text-decoration:none;margin-top:19px;font-size:13px;font-weight:700}.workspace-link:hover{text-decoration:underline}.workspace-link:focus-visible{outline:2px solid #b5f542;outline-offset:5px}

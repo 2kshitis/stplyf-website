@@ -40,7 +40,10 @@ export default function AccountPage() {
     }
   }, []);
 
-  useEffect(() => { void refresh(); }, [refresh]);
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => { void refresh(); });
+    return () => window.cancelAnimationFrame(frame);
+  }, [refresh]);
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();

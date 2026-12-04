@@ -11,6 +11,7 @@ type Account = {
   user?: { id: string; email: string };
   entitlement?: { plan: string; access: string; expiresAt: string | null; monthlyAiMessages: number };
   subscription?: { status: string; trialEndsAt: string | null; trialUsedAt: string | null };
+  aiUsage?: { periodStart: string; used: number; limit: number; remaining: number };
 };
 
 const unavailable = "Customer accounts and seven-day trial activation will open after secure infrastructure is connected.";
@@ -116,7 +117,8 @@ export default function AccountPage() {
             <div className={styles.summary}>
               <div><span>Current plan</span><strong>{account.entitlement?.plan ?? "Free"}</strong></div>
               <div><span>Access type</span><strong>{account.entitlement?.access ?? "free"}</strong></div>
-              <div><span>AI message allowance</span><strong>{account.entitlement?.monthlyAiMessages ?? 0} / month</strong></div>
+              <div><span>AI requests used this month</span><strong>{account.aiUsage?.used ?? 0} / {account.aiUsage?.limit ?? 0}</strong></div>
+              <div><span>AI requests remaining</span><strong>{account.aiUsage?.remaining ?? 0}</strong></div>
             </div>
             {account.entitlement?.expiresAt && <p className={styles.expiry}>Access ends: {new Date(account.entitlement.expiresAt).toLocaleString()}</p>}
             {status.trialOpen && <button className={styles.primary} disabled={!canStart || busy} onClick={()=>void activateTrial()}><Sparkles size={18}/> Start 7-day Professional trial</button>}

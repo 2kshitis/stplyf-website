@@ -51,3 +51,22 @@ Do not add a Supabase service-role/secret key to client code. This implementatio
 - Cloud document storage, business automation execution, live AI, advanced analytics and paid entitlements are not yet supplied by this backend. Do not market them as available.
 - Logout currently clears local cookies; use provider-wide revocation for full multi-device logout when needed.
 - Session cookies depend on HTTPS, secure hosting and standard browser cookie protections. Complete threat modelling and privacy review prior to opening customer signup.
+
+## Backend extension: cloud workflows and AI requests
+
+The backend adds `GET/POST /api/workflows`, `PATCH/DELETE /api/workflows/:id` and `GET/POST /api/ai/chat`. Database migrations:
+
+- `supabase/migrations/20261204_ai_message_quota.sql` — atomic monthly request allowance protected by a verified user, one-trial plan and RLS. Usage increments **before** an upstream request and is **not refunded** when the provider fails; this limitation must be shown to customers before activation.
+- `supabase/migrations/20261204_cloud_workflows.sql` — account-owned workflow tasks with RLS and constrained access. The task API requires an active Starter, Professional, Business or Professional-trial entitlement. Local workflows remain available without an account.
+
+The AI endpoint uses the OpenAI Responses API with `store: false`, a fixed provider URL and a bounded request/response size. Only the message submitted by the customer is sent. No API keys are included in Git or exposed to the browser. The current plan catalog defines **monthly**, not daily, AI allowances: Starter 500, Professional 2,000, Business 5,000; Free 0. The proposed 7-day Professional trial uses the Professional monthly allocation shared with the billing-period calendar month (not a separate automatic daily allocation). Plan pricing is only illustrative until payment integration and cost validation are completed.
+
+Environment variables needed for live AI:
+
+| Variable | Purpose |
+| --- | --- |
+| `OPENAI_API_KEY` | Server-only provider API key; never set `NEXT_PUBLIC_` |
+| `OPENAI_MODEL` | Explicit approved model ID; no implicit model fallback |
+| `STPLYF_AI_ENABLED` | Exactly `true` to enable the endpoint; leave unset/false until an approved API budget and security tests |
+
+Cloud tasks and AI require real verified customer sign-in and activated plans; both fail closed before that. Before launch, implement provider billing limits, misuse protections, monitoring, a fair retry/refund policy for failed AI calls, better token-cost metering, and load/security tests (including concurrent quota attempts and cross-account RLS). Using `/api/ai/chat` is not evidence of a deployed paid AI product unless the upstream provider is configured and verified with synthetic accounts.

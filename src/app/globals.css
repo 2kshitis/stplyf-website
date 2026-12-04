@@ -1380,3 +1380,18 @@ body {
     margin-top: 20px;
   }
 }
+
+/* Keep the decorative grid out of mobile layout; match the loading and live scene. */
+@media (max-width: 768px) {
+  .hero { flex-direction: column; align-items: stretch; min-height: auto; }
+  .hero-grid { position: absolute; inset: 0; pointer-events: none; }
+  .neural-placeholder, .neural-scene { position: relative; inset: auto; width: 100%; height: clamp(240px, 80vw, 320px) !important; min-height: 0; flex-shrink: 0; }
+  .hero-bottom { width: 100%; gap: 8px; }
+  .menu-toggle { min-width: 44px; min-height: 44px; display: grid; place-items: center; }
+  .desktop-nav, .nav-cta { display: none; }
+  .mobile-nav { max-height: calc(100dvh - 80px); overflow-y: auto; }
+  .industry-card > div { min-width: 0; overflow-wrap: anywhere; }
+  .footer-links { flex-wrap: wrap; }
+  .service-card, .product-card, .industry-card { backdrop-filter: none; }
+}
+.sphere-fallback { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(65%, 260px); margin: 0; pointer-events: none; }

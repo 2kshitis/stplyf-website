@@ -1,8 +1,6 @@
 import { NextRequest } from "next/server";
 import { json, originAllowed, setSession, subscriptionCall, verifiedSession } from "@/lib/account-server";
 
-export const runtime = "nodejs";
-export const maxDuration = 30;
 
 type Usage = { allowed?: boolean; reason?: string; remaining?: number; used?: number; limit?: number };
 type ModelResponse = { output?: { content?: { type?: string; text?: string }[] }[] };

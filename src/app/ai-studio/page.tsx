@@ -54,7 +54,7 @@ export default function AiStudioPage() {
     <header className={styles.nav}><Link href="/account"><ArrowLeft size={17}/> Account</Link><strong>Stp<span>LYF</span> Intelligence</strong><Link href="/pricing">Plans</Link></header>
     <div className={styles.wrap}>
       <div className={styles.heading}><span><Sparkles size={17}/> AI WORKSPACE</span><h1>Ask intelligently.<br/><em>Work purposefully.</em></h1>
-        <p>StpLYF's future authenticated AI assistant. Messages are sent to an AI provider only after you submit them and the service is enabled.</p>
+        <p>The future StpLYF authenticated AI assistant. Messages are sent to an AI provider only after you submit them and the service is enabled.</p>
       </div>
       <section className={styles.panel}>
         <div className={styles.panelTop}>

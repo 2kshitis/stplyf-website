@@ -124,6 +124,7 @@ const links = [
   { name: "Services", href: "#services" },
   { name: "Products", href: "#products" },
   { name: "Workspace", href: "/workspace" },
+  { name: "Pricing", href: "/pricing" },
   { name: "Solutions", href: "#solutions" },
   { name: "About", href: "#about" },
 ];

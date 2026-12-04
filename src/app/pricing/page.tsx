@@ -22,7 +22,8 @@ export default function PricingPage() {
         <h1>Experience Professional.<br/><span>Free for 7 days.</span></h1>
         <p>We’re preparing a seven-day free trial of the Professional plan for new customers. The trial is not open for registration yet, and no payment is collected on this page.</p>
         <div className={styles.trial}><Clock3 size={20}/><span><strong>Upcoming offer:</strong> 7 days of Professional access at ₹0, then ₹2,999/month only if you choose to subscribe. No automatic charge from this preview.</span></div>
-        <Link className={styles.cta} href="/workspace">Try the free browser workspace <ArrowRight size={17}/></Link>
+        <Link className={styles.cta} href="/account">Customer account status <ArrowRight size={17}/></Link>
+        <p><Link href="/workspace">Try the free browser workspace instead</Link></p>
       </div>
       <section className={styles.grid} aria-label="Subscription plans">
       {plans.map(plan=><article className={styles.card} key={plan.name}>

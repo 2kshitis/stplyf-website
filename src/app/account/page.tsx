@@ -84,6 +84,24 @@ export default function AccountPage() {
     } finally { setBusy(false); }
   }
 
+  async function cancelTrial() {
+    if (!window.confirm("End your Professional trial now? You cannot restart the one-time free trial.")) return;
+    setBusy(true); setMessage("");
+    try {
+      const response = await fetch("/api/account/trial/cancel", {
+        method: "POST", credentials: "same-origin",
+      });
+      const result: { error?: string; canceled?: boolean } = await response.json();
+      if (!response.ok) throw new Error(result.error ?? "Could not end the trial.");
+      setMessage(result.canceled
+        ? "Your Professional trial has ended. Free access remains available."
+        : "No active Professional trial was found.");
+      await refresh();
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Unable to end the trial.");
+    } finally { setBusy(false); }
+  }
+
   async function logout() {
     setBusy(true);
     try {
@@ -123,6 +141,7 @@ export default function AccountPage() {
             {account.entitlement?.expiresAt && <p className={styles.expiry}>Access ends: {new Date(account.entitlement.expiresAt).toLocaleString()}</p>}
             {status.trialOpen && <button className={styles.primary} disabled={!canStart || busy} onClick={()=>void activateTrial()}><Sparkles size={18}/> Start 7-day Professional trial</button>}
             {account.subscription?.trialUsedAt && <p className={styles.note}>This account has already used its one-time trial.</p>}
+            {account.entitlement?.access === "trial" && <button className={styles.secondary} disabled={busy} onClick={()=>void cancelTrial()}>End free trial now</button>}
             {!status.trialOpen && <p className={styles.note}>Professional trial registration is not open yet.</p>}
             <p className={styles.note}>Your account tools</p>
             <Link className={styles.secondary} href="/cloud-workflows">Open cloud workflows</Link>

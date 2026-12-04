@@ -35,7 +35,7 @@ export default function Starfield() {
 
     // Animation settings
     const STAR_COUNT = 1000;
-    const SWARM_RADIUS = 680;
+    const SWARM_RADIUS = 240;
     const ORBIT_SPEED = 0.0005;
     const IDLE_MOVEMENT = 75;
 
@@ -57,7 +57,7 @@ export default function Starfield() {
 
       const dpr = Math.min(
         window.devicePixelRatio || 1,
-        2
+        width < 768 ? 1.25 : 2
       );
 
       canvas.width = width * dpr;
@@ -65,7 +65,7 @@ export default function Starfield() {
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = width < 768 ? 350 : STAR_COUNT;
+      const count = width < 768 ? 250 : STAR_COUNT;
 
       stars = Array.from({ length: count }, () => {
         const x = Math.random() * width;
@@ -86,7 +86,7 @@ export default function Starfield() {
           angle: Math.random() * Math.PI * 2,
 
           orbitRadius:
-            8 + Math.random() * SWARM_RADIUS,
+            8 + Math.random() * Math.min(SWARM_RADIUS, width * 0.45),
 
           driftRadius:
             20 + Math.random() * IDLE_MOVEMENT,
@@ -195,7 +195,7 @@ function handlePointerMove(event: PointerEvent) {
 
       ctx.globalAlpha = 1;
 
-      if (!reducedMotion) {
+      if (!reducedMotion && !document.hidden) {
         animationId = requestAnimationFrame(animate);
       }
     }
@@ -208,6 +208,12 @@ function handlePointerMove(event: PointerEvent) {
       }
     }
 
+    function handleVisibility() {
+      cancelAnimationFrame(animationId);
+      resetPointer();
+      if (!document.hidden) animationId = requestAnimationFrame(animate);
+    }
+    document.addEventListener("visibilitychange", handleVisibility);
     resize();
 
     window.addEventListener("resize", handleResize);
@@ -230,6 +236,7 @@ function handlePointerMove(event: PointerEvent) {
     
 return () => {
   cancelAnimationFrame(animationId);
+  document.removeEventListener("visibilitychange", handleVisibility);
 
   window.removeEventListener("resize", handleResize);
   window.removeEventListener("pointermove", handlePointerMove);

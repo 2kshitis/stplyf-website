@@ -2,7 +2,7 @@ import { NextRequest } from "next/server";
 import { json, originAllowed, setSession, subscriptionCall, verifiedSession } from "@/lib/account-server";
 
 
-type Usage = { allowed?: boolean; reason?: string; remaining?: number; used?: number; limit?: number };
+type Usage = { allowed?: boolean; reason?: string; remaining?: number; used?: number; limit?: number; reservationId?: string };
 type ModelResponse = { output?: { content?: { type?: string; text?: string }[] }[] };
 
 function available(): boolean {
@@ -53,8 +53,23 @@ export async function POST(request: NextRequest) {
   catch { return json({ error: "AI allowance response unavailable." }, 502); }
   if (!usage.allowed) {
     return json({ error: usage.reason === "monthly_limit"
-      ? "Monthly AI allowance reached." : "An active trial or paid subscription is required.", usage }, 403);
+      ? "Monthly AI allowance reached." : "An active trial or paid subscription is required.",
+      usage: { allowed: false, remaining: 0, reason: usage.reason } }, 403);
   }
+  const reservationId = usage.reservationId;
+  if (!reservationId || !/^[0-9a-f-]{36}$/i.test(reservationId)) {
+    return json({ error: "AI quota reservation is unavailable." }, 502);
+  }
+  // Reservation IDs never leave the server. Only the owner can finalize one,
+  // and database row locking guarantees that a refund occurs at most once.
+  const finish = async (succeeded: boolean): Promise<boolean> => {
+    const result = await subscriptionCall(
+      "/rpc/finish_ai_message", "POST", session.accessToken,
+      { request_id: reservationId, succeeded },
+    );
+    return Boolean(result?.ok);
+  };
+  const publicUsage = { allowed: true, used: usage.used, limit: usage.limit, remaining: usage.remaining };
 
   // Never send credentials to clients. Upstream calls use a fixed provider URL.
   // Only the current prompt is submitted; no cross-customer conversation is stored.
@@ -77,22 +92,33 @@ export async function POST(request: NextRequest) {
       signal: AbortSignal.timeout(23000),
     });
   } catch {
-    return json({ error: "AI provider is temporarily unavailable. This attempt was counted.", usage }, 502);
+    const refunded = await finish(false);
+    return json({ error: refunded ? "AI provider unavailable; this attempt was refunded." :
+      "AI provider unavailable; quota refund could not be confirmed." }, 502);
   }
 
   if (!provider.ok) {
-    return json({ error: "AI provider could not complete the request. This attempt was counted.", usage }, 502);
+    const refunded = await finish(false);
+    return json({ error: refunded ? "AI provider could not complete the request; quota refunded." :
+      "AI provider could not complete the request; quota refund could not be confirmed." }, 502);
   }
   let result: ModelResponse;
   try { result = (await provider.json()) as ModelResponse; }
-  catch { return json({ error: "AI provider returned an invalid response. This attempt was counted.", usage }, 502); }
+  catch {
+    const refunded = await finish(false);
+    return json({ error: refunded ? "AI returned an invalid response; quota refunded." :
+      "AI returned an invalid response; quota refund could not be confirmed." }, 502);
+  }
   const answer = (result.output ?? []).flatMap(part => part.content ?? [])
     .filter(piece => piece.type === "output_text" && typeof piece.text === "string")
     .map(piece => piece.text ?? "").join("\n").trim();
   if (!answer) {
-    return json({ error: "AI returned no text. This attempt was counted.", usage }, 502);
+    const refunded = await finish(false);
+    return json({ error: refunded ? "AI returned no text; quota refunded." :
+      "AI returned no text; quota refund could not be confirmed." }, 502);
   }
-  const response = json({ answer: answer.slice(0, 9000), usage });
+  await finish(true);
+  const response = json({ answer: answer.slice(0, 9000), usage: publicUsage });
   if (session.renewed) setSession(response, session.renewed);
   return response;
 }
